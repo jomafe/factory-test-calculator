@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Calculator</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 28rem; margin: 3rem auto; padding: 0 1rem; color: #1f2328; }
+  h1 { font-size: 1.4rem; }
+  form { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+  input { width: 6rem; padding: 0.4rem; font-size: 1rem; }
+  select, button { padding: 0.4rem 0.8rem; font-size: 1rem; }
+  #result { margin-top: 1rem; font-size: 1.2rem; min-height: 1.5rem; }
+  #result.error { color: #b42318; }
+</style>
+</head>
+<body>
+<h1>Calculator</h1>
+<form id="calc-form">
+  <label for="a" hidden>First number</label>
+  <input id="a" type="number" step="any" required aria-label="First number">
+  <select id="op" aria-label="Operation">
+    <option value="add">+</option>
+  </select>
+  <label for="b" hidden>Second number</label>
+  <input id="b" type="number" step="any" required aria-label="Second number">
+  <button type="submit">=</button>
+</form>
+<div id="result" role="status" aria-live="polite"></div>
+<script>
+  "use strict";
+  const operations = {
+    add: (a, b) => a + b,
+  };
+  const form = document.getElementById("calc-form");
+  const result = document.getElementById("result");
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const a = Number(document.getElementById("a").value);
+    const b = Number(document.getElementById("b").value);
+    const op = operations[document.getElementById("op").value];
+    if (!op || !Number.isFinite(a) || !Number.isFinite(b)) {
+      result.className = "error";
+      result.textContent = "Enter two numbers.";
+      return;
+    }
+    result.className = "";
+    result.textContent = String(op(a, b));
+  });
+</script>
+</body>
+</html>

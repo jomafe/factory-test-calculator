@@ -1,0 +1,3 @@
+# Factory-protected paths: changes need the repository owner.
+/.github/ @jomafe
+/factory/ @jomafe

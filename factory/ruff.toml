@@ -1,0 +1,12 @@
+# ruff settings for the gate (protected path; see factory/pytest.ini).
+target-version = "py312"
+line-length = 100
+# Ignore files in the worktree must not hide code from the gate.
+respect-gitignore = false
+extend-exclude = [".git"]
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[lint.isort]
+known-first-party = ["calculator"]

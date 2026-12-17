@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "factory-test-calculator"
+version = "0.1.0"
+description = "A tiny calculator used as the Software Factory test target."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+calculator = "calculator.cli:main"
+
+[tool.setuptools]
+packages = ["calculator"]
+
+# The gate's lint and test settings live in factory/ruff.toml and
+# factory/pytest.ini (protected); ./factory/checks.sh is the authority.
+# These sections only make plain local `ruff` and `pytest` runs match it.
+[tool.ruff]
+extend = "factory/ruff.toml"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"

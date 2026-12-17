@@ -1,0 +1,44 @@
+name: checks
+
+# Advisory CI that mirrors the factory gate: runs the BASE branch's
+# factory/checks.sh against the PR's code. Under pull_request this workflow
+# file comes from the PR itself, so it guarantees nothing; the guarantee is
+# the required factory/gate status, posted by the factory after its own
+# protected-path check.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the PR
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: pr
+          persist-credentials: false
+      - name: Check out the base branch's factory/ (trusted gate)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: trusted
+          sparse-checkout: factory
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: py
+        with:
+          python-version: "3.12"
+      - name: Run factory checks
+        working-directory: pr
+        run: ../trusted/factory/checks.sh
+        env:
+          CHECKS_PYTHON: ${{ steps.py.outputs.python-path }}

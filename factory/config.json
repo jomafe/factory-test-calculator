@@ -1,0 +1,18 @@
+{
+  "concurrency": 3,
+  "max_rounds": 3,
+  "labels": {"trigger": "factory", "needs_human": "factory:needs-human", "needs_info": "factory:needs-info"},
+  "routing": {"low": {"code": "haiku"}, "medium": {"code": "sonnet"}, "high": {"code": "opus"},
+              "security": "opus", "ux": "sonnet", "ui": "haiku"},
+  "models": {
+    "opus": "eu.anthropic.claude-opus-5-5",
+    "sonnet": "eu.anthropic.claude-sonnet-5-5",
+    "haiku": "eu.anthropic.claude-haiku-5-5"
+  },
+  "bedrock_region": "eu-central-1",
+  "protected_paths": [".github/", "factory/"],
+  "build_runtime": "agentcore",
+  "gate_runtime": "inline",
+  "gate_timeout_min": 60,
+  "budget_usd_per_job": 15
+}
