@@ -1,6 +1,6 @@
 import pytest
 
-from calculator import add, multiply, negate, subtract
+from calculator import add, multiply, negate, square, subtract
 
 
 @pytest.mark.parametrize(
@@ -33,3 +33,11 @@ def test_negate(a, expected):
 )
 def test_multiply(a, b, expected):
     assert multiply(a, b) == expected
+
+
+@pytest.mark.parametrize(
+    ("a", "expected"),
+    [(3, 9), (-3, 9), (0, 0), (1.5, 2.25)],
+)
+def test_square(a, expected):
+    assert square(a) == expected
