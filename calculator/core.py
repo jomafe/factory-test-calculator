@@ -1,7 +1,7 @@
 """Arithmetic operations.
 
-Addition, subtraction and negation exist today. Further operations are added through factory
-jobs (issues labeled ``factory``).
+Addition, subtraction, multiplication and negation exist today. Further operations are added
+through factory jobs (issues labeled ``factory``).
 """
 
 Number = int | float
@@ -15,6 +15,11 @@ def add(a: Number, b: Number) -> Number:
 def subtract(a: Number, b: Number) -> Number:
     """Return the difference of ``a`` and ``b``."""
     return a - b
+
+
+def multiply(a: Number, b: Number) -> Number:
+    """Return the product of ``a`` and ``b``."""
+    return a * b
 
 
 def negate(a: Number) -> Number:
