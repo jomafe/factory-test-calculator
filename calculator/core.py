@@ -1,7 +1,7 @@
 """Arithmetic operations.
 
-Addition, subtraction, multiplication, negation and squaring exist today. Further operations are
-added through factory jobs (issues labeled ``factory``).
+Addition, subtraction, multiplication, negation, squaring and cubing exist today. Further operations
+are added through factory jobs (issues labeled ``factory``).
 """
 
 Number = int | float
@@ -30,3 +30,8 @@ def negate(a: Number) -> Number:
 def square(a: Number) -> Number:
     """Return the square of ``a``."""
     return a * a
+
+
+def cube(a: Number) -> Number:
+    """Return the cube of ``a``."""
+    return a * a * a
