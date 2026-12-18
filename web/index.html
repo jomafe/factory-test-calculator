@@ -13,6 +13,7 @@
   select, button { padding: 0.4rem 0.8rem; font-size: 1rem; }
   #result { margin-top: 1rem; font-size: 1.2rem; min-height: 1.5rem; }
   #result.error { color: #b42318; }
+  #history { margin: 0.5rem 0 0; padding-left: 1.5rem; font-size: 0.9rem; color: #57606a; }
 </style>
 </head>
 <body>
@@ -28,6 +29,7 @@
   <button type="submit">=</button>
 </form>
 <div id="result" role="status" aria-live="polite"></div>
+<ol id="history" aria-label="History"></ol>
 <script>
   "use strict";
   const operations = {
@@ -35,6 +37,8 @@
   };
   const form = document.getElementById("calc-form");
   const result = document.getElementById("result");
+  const history = document.getElementById("history");
+  const MAX_HISTORY = 5;
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const a = Number(document.getElementById("a").value);
@@ -46,7 +50,15 @@
       return;
     }
     result.className = "";
-    result.textContent = String(op(a, b));
+    const text = String(op(a, b));
+    result.textContent = text;
+    const select = document.getElementById("op");
+    const entry = document.createElement("li");
+    entry.textContent = String(a) + " " + select.selectedOptions[0].textContent + " " + String(b) + " = " + text;
+    history.prepend(entry);
+    while (history.children.length > MAX_HISTORY) {
+      history.lastElementChild.remove();
+    }
   });
 </script>
 </body>

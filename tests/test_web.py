@@ -20,6 +20,12 @@ def test_page_exists_and_has_form():
     assert 'id="result"' in html
 
 
+def test_page_has_history_after_result():
+    html = _html()
+    assert 'id="history"' in html
+    assert html.index('id="history"') > html.index('id="result"')
+
+
 def test_page_keeps_strict_csp():
     html = _html()
     assert CSP in html
