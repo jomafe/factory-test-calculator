@@ -1,6 +1,6 @@
 import pytest
 
-from calculator import add, cube, modulo, multiply, negate, square, subtract
+from calculator import add, cube, is_negative, modulo, multiply, negate, square, subtract
 
 
 @pytest.mark.parametrize(
@@ -63,3 +63,11 @@ def test_modulo(a, b, expected):
 def test_modulo_by_zero(a, b):
     with pytest.raises(ZeroDivisionError):
         modulo(a, b)
+
+
+@pytest.mark.parametrize(
+    ("a", "expected"),
+    [(5, False), (-5, True), (0, False), (1.5, False), (-1.5, True), (-0.0, False)],
+)
+def test_is_negative(a, expected):
+    assert is_negative(a) is expected
