@@ -1,6 +1,6 @@
 import pytest
 
-from calculator import add, cube, multiply, negate, square, subtract
+from calculator import add, cube, modulo, multiply, negate, square, subtract
 
 
 @pytest.mark.parametrize(
@@ -49,3 +49,17 @@ def test_square(a, expected):
 )
 def test_cube(a, expected):
     assert cube(a) == expected
+
+
+@pytest.mark.parametrize(
+    ("a", "b", "expected"),
+    [(7, 3, 1), (6, 3, 0), (-7, 3, 2), (7, -3, -2), (7.5, 2, 1.5)],
+)
+def test_modulo(a, b, expected):
+    assert modulo(a, b) == expected
+
+
+@pytest.mark.parametrize(("a", "b"), [(5, 0), (5.0, 0.0)])
+def test_modulo_by_zero(a, b):
+    with pytest.raises(ZeroDivisionError):
+        modulo(a, b)
