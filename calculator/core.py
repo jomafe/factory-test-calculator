@@ -1,7 +1,7 @@
 """Arithmetic operations.
 
-Addition, subtraction, multiplication, negation, squaring, cubing and modulo exist today. Further operations
-are added through factory jobs (issues labeled ``factory``).
+Addition, subtraction, multiplication, negation, squaring, cubing and modulo exist today.
+Further operations are added through factory jobs (issues labeled ``factory``).
 """
 
 Number = int | float
