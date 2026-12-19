@@ -1,6 +1,7 @@
 """Arithmetic operations.
 
-Addition, subtraction, multiplication, negation, squaring, cubing, modulo, the is-negative check and the is-even check exist today.
+Addition, subtraction, multiplication, negation, squaring, cubing, modulo,
+the is-negative check and the is-even check exist today.
 Further operations are added through factory jobs (issues labeled ``factory``).
 """
 
