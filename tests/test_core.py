@@ -1,6 +1,6 @@
 import pytest
 
-from calculator import add, cube, is_negative, modulo, multiply, negate, square, subtract
+from calculator import add, cube, is_even, is_negative, modulo, multiply, negate, square, subtract
 
 
 @pytest.mark.parametrize(
@@ -71,3 +71,11 @@ def test_modulo_by_zero(a, b):
 )
 def test_is_negative(a, expected):
     assert is_negative(a) is expected
+
+
+@pytest.mark.parametrize(
+    ("a", "expected"),
+    [(4, True), (3, False), (0, True), (-2, True), (-3, False)],
+)
+def test_is_even(a, expected):
+    assert is_even(a) is expected
