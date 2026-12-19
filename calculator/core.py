@@ -1,6 +1,6 @@
 """Arithmetic operations.
 
-Addition, subtraction, multiplication, negation, squaring, cubing, modulo and the is-negative check exist today.
+Addition, subtraction, multiplication, negation, squaring, cubing, modulo, the is-negative check and the is-even check exist today.
 Further operations are added through factory jobs (issues labeled ``factory``).
 """
 
@@ -45,3 +45,8 @@ def modulo(a: Number, b: Number) -> Number:
 def is_negative(a: Number) -> bool:
     """Return True when ``a`` is below zero."""
     return a < 0
+
+
+def is_even(a: int) -> bool:
+    """Return True when ``a`` is divisible by two."""
+    return a % 2 == 0
